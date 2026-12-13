@@ -58,8 +58,27 @@ Minimum: PHP 7.4 (declared in plugin header and readme.txt)
 
 ## WordPress Version
 
-Tested up to: WordPress 7.0
+Tested up to: WordPress 7.2
 
 ## Text Domain
 
 `advanced-export` — all translatable strings use this domain consistently.
+
+
+## Build & Release
+
+- Tests: `php tests/run.php` (dependency-free stub runner). CI
+  (`.github/workflows/tests.yml`) lints on PHP 7.4 and 8.6; there is no
+  JS build (vanilla `assets/js`).
+- Version bump in: `advanced-export.php` (header + `ADVANCED_EXPORT_VERSION`),
+  `package.json` (+ lockfile roots), `readme.txt` (`Stable tag:` + top
+  `== Changelog ==` entry), POT `Project-Id-Version`. Floors stay
+  (WP 5.5+ in readme, PHP 7.4).
+- Release flow: branch `fix/X.Y.Z-hotfix` → PR → merge to `master` first,
+  then tag `vX.Y.Z` on a `master` commit. Deploy is release-triggered:
+  publish a non-prerelease GitHub Release (`wordpress-org` environment +
+  `v*` tag policy; SVN secrets). Dry-runs (`workflow_dispatch`,
+  `ref=<tag>`, `dry_run=true`) never commit to SVN. **Attach the built ZIP
+  + `.sha256` to the Release** — the deploy job downloads the asset from
+  the Release. Note: this workflow has no tag-ancestry guard (same accepted
+  limitation as the theme workflow) — tag only merge commits.

@@ -4,11 +4,11 @@ Contributors: addonspress, codersantosh, acmeit
 Donate link: https://addonspress.com/
 Tags: advanced export, demo export, theme export, widget export, customizer export
 Requires at least: 5.5
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Advanced Export is a developer friendly WordPress plugin which gives flexibility to export site data in a zip format.
 
@@ -121,6 +121,9 @@ Here are some important list of action hooks:
 
 == Changelog ==
 
+= 2.0.1 =
+* Updated: Tested up to WordPress 7.2.
+
 = 2.0.0 =
 * Security: Added nonce verification to AJAX form load handler.
 * Security: Added capability check to AJAX form load handler.
@@ -135,7 +138,7 @@ Here are some important list of action hooks:
 * Bug Fix: Fixed `readfile()` with no error handling — added `file_exists()` check.
 * Bug Fix: Fixed `_e( 'Categories:' )` missing text domain — now `esc_html_e( 'Categories:', 'advanced-export' )`.
 * Enhancement: Added `Requires PHP: 7.4` header to main plugin file.
-* Enhancement: Updated `Tested up to: 7.0` and `Requires PHP: 7.4` in readme.txt.
+* Enhancement: Updated `Tested up to: 7.2` and `Requires PHP: 7.4` in readme.txt.
 * Enhancement: Added `function_exists()` guard to `advanced_export_form()`.
 * Enhancement: Moved file-scope `global $wpdb, $wp_locale` declarations inside functions.
 * Enhancement: Converted inline `$wpdb->get_col()` calls to use `$wpdb->prepare()` for consistency.
