@@ -6,7 +6,7 @@ Tags: advanced export, demo export, theme export, widget export, customizer expo
 Requires at least: 5.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.1
+Stable tag: 2.0.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -120,6 +120,9 @@ Here are some important list of action hooks:
 1. Export Main Screen
 
 == Changelog ==
+
+= 2.0.1.1 =
+* Changed: Release package no longer ships development-only `deploy.js` and `package.json` files.
 
 = 2.0.1 =
 * Updated: Tested up to WordPress 7.2.
